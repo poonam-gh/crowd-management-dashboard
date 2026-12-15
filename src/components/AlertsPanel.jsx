@@ -19,7 +19,7 @@ export default function AlertsPanel({ alerts, tz, onClear, onClose }) {
           {alerts.map((a) => (
             <li key={a.id} className={sevClass(a.severity)}>
               <div>
-                <b>{String(a.action || a.type || 'event').toUpperCase()}</b>
+                <b>{String(a.action || 'event').toUpperCase()}</b>{a.personName ? ` · ${a.personName}` : ''}
                 {a.zoneName || a.zone || a.zoneId ? ` · ${a.zoneName || a.zone || a.zoneId}` : ''}
                 {a.siteName || a.siteId ? ` · ${a.siteName || a.siteId}` : ''}
               </div>

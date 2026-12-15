@@ -25,7 +25,7 @@ Build: `npm run build` (output in `dist/`).
 | `VITE_SOCKET_ALERT_EVENT` | `alert` |
 | `VITE_SOCKET_OCCUPANCY_EVENT` | `live_occupancy` |
 
-> The Socket.IO event names are not in the Swagger spec – confirm them in the Figma comments and set the env vars if they differ.
+> Socket.IO events used: `alert` (entry/exit alerts) and `live_occupancy` (`siteOccupancy` count), verified against the staging server.
 
 ## Deploy
 - **Vercel**: import the repo (framework: Vite). `vercel.json` handles SPA rewrites.

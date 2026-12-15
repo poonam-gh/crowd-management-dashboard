@@ -20,14 +20,15 @@ export function useSocket(token, siteId) {
 
     socket.on(ALERT_EVENT, (p) => {
       const a = typeof p === 'string' ? { message: p } : p || {};
-      setAlerts((prev) => [{ id: `${Date.now()}-${Math.random()}`, receivedAt: Date.now(), ...a }, ...prev].slice(0, 50));
+      const action = a.direction || a.action || a.type;
+      setAlerts((prev) => [{ ...a, action, id: a.eventId || `${Date.now()}-${Math.random()}`, receivedAt: a.ts || Date.now() }, ...prev].slice(0, 50));
     });
 
     socket.on(OCCUPANCY_EVENT, (p) => {
       if (p == null) return;
       if (p.siteId && siteRef.current && p.siteId !== siteRef.current) return;
-      const count = typeof p === 'number' ? p : p.occupancy ?? p.count ?? p.currentOccupancy ?? p.total;
-      if (typeof count === 'number') setLive({ count, zone: p.zoneName || p.zoneId || p.floor, ts: Date.now() });
+      const count = typeof p === 'number' ? p : p.siteOccupancy ?? p.occupancy ?? p.count ?? p.currentOccupancy ?? p.total;
+      if (typeof count === 'number') setLive({ count: Math.round(count), ts: Date.now() });
     });
 
     return () => socket.disconnect();

@@ -43,7 +43,7 @@ export default function Dashboard() {
   }, [siteId, tz]);
 
   const latestOcc = data.occ?.length ? data.occ[data.occ.length - 1].occupancy : null;
-  const liveCount = socket.live?.count ?? latestOcc;
+  const liveCount = socket.live?.count ?? (latestOcc != null ? Math.round(latestOcc) : null);
 
   const totals = useMemo(() => {
     const m = (data.demo || []).reduce((a, r) => a + r.male, 0);
@@ -61,9 +61,9 @@ export default function Dashboard() {
       <h2>Overview</h2>
       {state.error && <div className="error banner">{state.error}</div>}
       <div className="kpis">
-        <KpiCard title="Live Occupancy" live loading={L && liveCount == null} value={liveCount ?? '—'} sub={socket.live?.zone ? `Zone: ${socket.live.zone}` : 'people inside now'} />
-        <KpiCard title="Today's Footfall" loading={L} value={data.ff?.footfall ?? '—'} change={pctChange(data.ff?.footfall, data.ffY?.footfall)} sub="vs same time yesterday" />
-        <KpiCard title="Average Dwell Time" loading={L} value={fmtDwell(data.dw?.avgDwellMinutes)} change={pctChange(data.dw?.avgDwellMinutes, data.dwY?.avgDwellMinutes)} sub="vs same time yesterday" />
+        <KpiCard title="Live Occupancy" live loading={L && liveCount == null} value={liveCount ?? '—'} sub="people inside now" />
+        <KpiCard title="Today's Footfall" loading={L} value={data.ff?.footfall ?? '—'} change={pctChange(data.ff?.footfall, data.ffY?.footfall)} sub={pctChange(data.ff?.footfall, data.ffY?.footfall) == null ? 'no data for yesterday' : 'vs same time yesterday'} />
+        <KpiCard title="Average Dwell Time" loading={L} value={fmtDwell(data.dw?.avgDwellMinutes)} change={pctChange(data.dw?.avgDwellMinutes, data.dwY?.avgDwellMinutes)} sub={pctChange(data.dw?.avgDwellMinutes, data.dwY?.avgDwellMinutes) == null ? 'no data for yesterday' : 'vs same time yesterday'} />
       </div>
 
       <div className="card chart">
